@@ -1,0 +1,137 @@
+{
+  "brand_identity": {
+    "name": "Kazuma",
+    "tagline": "COOLING KA BIG DADDY!",
+    "legacy": "Backed by Vikas Spool Private Limited (40+ Years of Manufacturing Excellence)",
+    "tone": "Confident, Industrial, Trustworthy, Premium, 'Big Daddy' Energy",
+    "archetype": "The Performance Pro (Industrial Strength x Modern Comfort)"
+  },
+  "typography": {
+    "headings": {
+      "font_family": "Oswald, sans-serif",
+      "weights": ["500", "700"],
+      "usage": "All section titles, hero text, product names. Use uppercase for maximum 'Big Daddy' impact.",
+      "letter_spacing": "tracking-tight"
+    },
+    "body": {
+      "font_family": "Inter, sans-serif",
+      "weights": ["400", "500"],
+      "usage": "Descriptions, specs, navigation, buttons.",
+      "letter_spacing": "tracking-normal"
+    }
+  },
+  "colors": {
+    "primary": {
+      "name": "Kazuma Blue",
+      "hex": "#ED3237",
+      "tailwind": "bg-blue-700",
+      "usage": "Primary buttons, active states, key brand accents."
+    },
+    "secondary": {
+      "name": "Industrial Slate",
+      "hex": "#0F172A",
+      "tailwind": "bg-slate-900",
+      "usage": "Footer, dark sections, primary text."
+    },
+    "background": {
+      "default": "#FFFFFF",
+      "paper": "#F8FAFC",
+      "tailwind": "bg-white"
+    },
+    "text": {
+      "primary": "#0F172A",
+      "secondary": "#64748B",
+      "tailwind_primary": "text-slate-900",
+      "tailwind_secondary": "text-slate-500"
+    },
+    "accent": {
+      "name": "Cool Ice",
+      "hex": "#E0F2FE",
+      "tailwind": "bg-sky-100",
+      "usage": "Subtle backgrounds, hover states."
+    }
+  },
+  "layout_strategy": {
+    "grid_system": "Bento Grid (Asymmetric)",
+    "spacing": "Generous (2x standard). Use p-8 to p-16 for sections.",
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "modes": {
+      "marketing": "Mode A: Tetris Grid (Hero, Features)",
+      "product_list": "Uniform Grid (grid-cols-1 md:grid-cols-3 gap-8)",
+      "specs": "Dense Data Grid (Bordered, Technical)"
+    }
+  },
+  "components": {
+    "buttons": {
+      "style": "Pill-shaped or slightly rounded (rounded-md)",
+      "primary": "bg-blue-700 text-white hover:bg-blue-800 shadow-lg hover:shadow-xl transition-all duration-300",
+      "secondary": "bg-white text-slate-900 border border-slate-200 hover:bg-slate-50",
+      "ghost": "text-slate-600 hover:text-blue-700 hover:bg-blue-50"
+    },
+    "cards": {
+      "style": "Flat, clean, no shadow by default. Subtle border (border-slate-100).",
+      "hover": "hover:border-blue-200 hover:shadow-md transition-all duration-300",
+      "product_card": "Image dominant (aspect-[4/5]), minimal text below."
+    },
+    "navigation": {
+      "style": "Sticky, glassmorphism (backdrop-blur-md bg-white/80)",
+      "links": "Uppercase, tracking-widest, font-medium text-sm"
+    }
+  },
+  "visual_enhancers": {
+    "textures": "Subtle noise overlay on solid blue sections to add 'industrial' grit.",
+    "shadows": "Soft, diffuse shadows (shadow-xl) for floating elements.",
+    "borders": "1px solid borders in Slate-100 for structure (Engineering feel).",
+    "animations": "Fade-in up for products. Parallax for hero images."
+  },
+  "media": {
+    "image_style": "Studio lighting, clean white or light grey backgrounds. No clutter.",
+    "placeholders": {
+      "hero_bg": "https://images.unsplash.com/photo-1736580602062-885256588e01?q=80&w=2000&auto=format&fit=crop",
+      "factory_interior": "https://images.unsplash.com/photo-1716194583732-0b9874234218?q=80&w=2000&auto=format&fit=crop",
+      "founder_portrait": "https://images.unsplash.com/photo-1664101606938-e664f5852fac?q=80&w=800&auto=format&fit=crop",
+      "living_room_context": "https://images.unsplash.com/photo-1629737273704-5c96a46f63e6?q=80&w=2000&auto=format&fit=crop",
+      "product_fallback": "https://placehold.co/600x800/f1f5f9/0f172a?text=Kazuma+K+Pro+130"
+    }
+  },
+  "pages_structure": {
+    "homepage": [
+      "Hero Section (Split: 'Cooling Ka Big Daddy' Text + Massive Product Shot)",
+      "Trust Bar (40+ Years Legacy, Vikas Spool Pvt Ltd)",
+      "Bento Grid Features (Silent, Powerful, Energy Efficient)",
+      "Product Showcase (Carousel of K Pro 130, 150, Max)",
+      "Comparison Table (Kazuma vs Others)",
+      "Founder's Message (Trust/Legacy)",
+      "CTA Section"
+    ],
+    "product_detail": [
+      "Gallery (Left) + Buy Box (Right)",
+      "Technical Specs Table (Industrial style)",
+      "Why It's Better (Icons + Text)",
+      "Reviews/Trust Badges"
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Use 'Oswald' font for all headings to capture the 'Big Daddy' bold feel.",
+    "Ensure the 'Blue' is consistent (#ED3237) - it represents the cooling effect.",
+    "Do NOT use discount banners or 'Sale' stickers. This is a premium brand.",
+    "Use the 'Factory' image to emphasize the 40-year manufacturing legacy.",
+    "Implement the 'Bento Grid' for the features section on the homepage.",
+    "Use Shadcn UI for the Cart, Checkout, and Forms, but style them to match the 'Square/Industrial' aesthetic (less rounded corners on inputs).",
+    "For the 'Comparison' section, use a clean data table with checkmarks.",
+    "Ensure mobile responsiveness is top-tier; the 'Big Daddy' text must stack beautifully on mobile."
+  ],
+  "universal_guidelines": [
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy",
+    "Use glass-morphism effects with backdrop filters (12-24px blur)",
+    "You MUST NOT apply universal transition. Eg: transition: all. This results in breaking transforms.",
+    "You MUST NOT center align the app container.",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations.",
+    "NEVER: use AI assistant Emoji characters like 🤖🧠 etc for icons.",
+    "Every interaction needs micro-animations - hover states, transitions.",
+    "Use 2-3x more spacing than feels comfortable.",
+    "All interactive elements MUST include data-testid attribute."
+  ]
+}

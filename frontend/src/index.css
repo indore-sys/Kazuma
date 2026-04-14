@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black:wght@400;700&family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --kazuma-red: #ED3237;
+  --kazuma-red-dark: #C41E23;
+  --kazuma-slate: #0F172A;
+  --kazuma-paper: #F8FAFC;
+  --kazuma-rose: #FEF2F2;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #FFFFFF;
+  color: #0F172A;
+}
+
+.font-display {
+  font-family: 'Archivo Black', sans-serif;
+  font-weight: 400;
+}
+
+.font-kazuma {
+  font-family: 'Oswald', sans-serif;
+  font-style: italic;
+  color: #ED3237;
+}
+
+.font-body {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Kazuma Button Styles */
+.btn-primary {
+  @apply bg-[#ED3237] text-white font-medium px-6 py-3 rounded-md 
+         hover:bg-[#C41E23] shadow-lg hover:shadow-xl 
+         transition-shadow duration-300;
+}
+
+.btn-secondary {
+  @apply bg-white text-slate-900 font-medium px-6 py-3 rounded-md 
+         border border-slate-200 hover:bg-slate-50 
+         transition-colors duration-300;
+}
+
+.btn-ghost {
+  @apply text-slate-600 font-medium px-4 py-2 rounded-md 
+         hover:text-[#ED3237] hover:bg-red-50 
+         transition-colors duration-300;
+}
+
+/* Product Card Hover */
+.product-card {
+  @apply border border-slate-100 rounded-lg overflow-hidden 
+         hover:border-red-200 hover:shadow-md 
+         transition-shadow duration-300 bg-white;
+}
+
+/* Glass Navigation */
+.glass-nav {
+  @apply backdrop-blur-md bg-white/90 border-b border-slate-100;
+}
+
+/* Section Container */
+.section-container {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+/* Fade in animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animation-delay-100 { animation-delay: 100ms; }
+.animation-delay-200 { animation-delay: 200ms; }
+.animation-delay-300 { animation-delay: 300ms; }
+.animation-delay-400 { animation-delay: 400ms; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Shadcn overrides */
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 358 84% 56%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 358 84% 56%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Noise texture overlay */
+.noise-overlay {
+  position: relative;
+}
+
+.noise-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+/* Table styles */
+.spec-table {
+  @apply w-full border-collapse;
+}
+
+.spec-table th {
+  @apply text-left py-3 px-4 bg-slate-50 font-medium text-slate-700 border-b border-slate-200;
+}
+
+.spec-table td {
+  @apply py-3 px-4 border-b border-slate-100;
+}
+
+.spec-table tr:hover td {
+  @apply bg-slate-50;
+}
+
+/* Input focus styles */
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(237, 50, 55, 0.2);
+  border-color: #ED3237;
+}
+
+/* Hide number input spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
