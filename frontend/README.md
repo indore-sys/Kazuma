@@ -1,6 +1,10 @@
 # Getting Started with Create React App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This project is now configured to run as a frontend-only React website without requiring the backend or SQL database.
+
+## Frontend-only setup
+- From `/frontend`, install dependencies with `npm install --legacy-peer-deps`
+- Start the app with `npm start`
 
 ## Available Scripts
 

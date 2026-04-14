@@ -24,8 +24,11 @@ import {
 } from 'lucide-react';
 import './App.css';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:8000';
-const API = `${BACKEND_URL}/api`;
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || '';
+const API = BACKEND_URL ? `${BACKEND_URL}/api` : '';
+const hasBackend = Boolean(BACKEND_URL && BACKEND_URL !== 'undefined');
+const SUPPORT_WEBHOOK_URL = 'https://services.leadconnectorhq.com/hooks/eAE21tVIbkFC6dUHwja9/webhook-trigger/1bc54a04-2e70-44ac-8c13-1f9fbe43bb2a';
+const DEALER_WEBHOOK_URL = 'https://services.leadconnectorhq.com/hooks/eAE21tVIbkFC6dUHwja9/webhook-trigger/mBuW66MA1MShdmML5Hqr';
 
 // Configure axios
 axios.defaults.withCredentials = true;
@@ -43,7 +46,7 @@ const AuthProvider = ({ children }) => {
 
   const checkAuth = useCallback(async () => {
     try {
-      if (BACKEND_URL && BACKEND_URL !== 'undefined') {
+      if (hasBackend) {
         const response = await axios.get(`${API}/auth/me`);
         setUser(response.data);
       } else {
@@ -63,6 +66,12 @@ const AuthProvider = ({ children }) => {
   };
 
   const logout = async () => {
+    if (!hasBackend) {
+      setUser(null);
+      toast.success('Logged out successfully');
+      return;
+    }
+
     try {
       await axios.post(`${API}/auth/logout`);
       setUser(null);
@@ -2564,6 +2573,10 @@ const CheckoutPage = () => {
     e.preventDefault();
     setLoading(true);
     try {
+      if (!hasBackend) {
+        toast.error('Checkout is unavailable in frontend-only mode.');
+        return;
+      }
       const cartId = document.cookie.split('; ').find(row => row.startsWith('cart_id='))?.split('=')[1];
       const response = await axios.post(`${API}/checkout`, { ...form, cart_id: cartId });
       toast.success('Order placed successfully!');
@@ -2761,6 +2774,10 @@ const OrderConfirmationPage = () => {
   useEffect(() => {
     const fetchOrder = async () => {
       try {
+        if (!hasBackend) {
+          setOrder(null);
+          return;
+        }
         const response = await axios.get(`${API}/orders/${orderId}`);
         setOrder(response.data);
       } catch (error) {
@@ -2975,8 +2992,6 @@ const SupportPage = () => {
     name: '', email: '', phone: '', subject: '', message: ''
   });
 
-  const WEBHOOK_URL = 'https://services.leadconnectorhq.com/hooks/eAE21tVIbkFC6dUHwja9/webhook-trigger/1bc54a04-2e70-44ac-8c13-1f9fbe43bb2a';
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -2988,7 +3003,7 @@ const SupportPage = () => {
         subject: form.subject,
         message: form.message,
       });
-      await fetch(WEBHOOK_URL, {
+      await fetch(SUPPORT_WEBHOOK_URL, {
         method: 'POST',
         mode: 'no-cors',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -3140,7 +3155,24 @@ const DealerPage = () => {
     e.preventDefault();
     setLoading(true);
     try {
-      await axios.post(`${API}/dealer-enquiry`, form);
+      const payload = new URLSearchParams({
+        business_name: form.business_name,
+        contact_person: form.contact_person,
+        email: form.email,
+        phone: form.phone,
+        city: form.city,
+        state: form.state,
+        business_type: form.business_type,
+        message: form.message,
+      });
+
+      await fetch(DEALER_WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: payload.toString(),
+      });
+
       toast.success('Dealer enquiry submitted successfully! Our team will contact you soon.');
       setForm({ business_name: '', contact_person: '', email: '', phone: '', city: '', state: '', business_type: '', message: '' });
     } catch (error) {
@@ -3303,6 +3335,10 @@ const AccountPage = () => {
     
     const fetchOrders = async () => {
       try {
+        if (!hasBackend) {
+          setOrders([]);
+          return;
+        }
         const response = await axios.get(`${API}/orders`);
         setOrders(response.data);
       } catch (error) {
@@ -3409,6 +3445,11 @@ const AuthCallback = () => {
       }
 
       try {
+        if (!hasBackend) {
+          toast.info('Authentication is unavailable in frontend-only mode.');
+          navigate('/');
+          return;
+        }
         const response = await axios.post(`${API}/auth/session`, { session_id: sessionId });
         navigate('/', { state: { user: response.data } });
         toast.success(`Welcome, ${response.data.name}!`);
